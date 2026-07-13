@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
+@theme {
+  --color-background: #0B1120;
+  --color-surface: #111827;
+  --color-card: #1E293B;
+  --color-border: #334155;
+  
+  --color-primary: #3B82F6;
+  --color-primary-hover: #2563EB;
+  --color-model: #22C55E;
+  --color-controller: #F59E0B;
+  --color-view: #8B5CF6;
+  
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #94A3B8;
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-heading: var(--font-space-grotesk);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  background-color: #0B1120;
+  color: #F8FAFC;
+  scrollbar-color: #1E293B #0B1120;
+  scrollbar-width: thin;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0B1120;
+  color: #F8FAFC;
+  font-family: var(--font-inter), sans-serif;
+}
+
+/* Custom transitions and scrollbar stylings */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B1120;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+.font-heading {
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+/* React Flow customizations to match premium docs */
+.react-flow__renderer {
+  background-color: #0B1120 !important;
+}
+
+.react-flow__handle {
+  background: #334155 !important;
+  border: 2px solid #0B1120 !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+
+.react-flow__handle-right {
+  right: -4px !important;
+}
+
+.react-flow__handle-left {
+  left: -4px !important;
+}
+
+.react-flow__edge-path {
+  stroke-width: 2px !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}
+
+/* Scroll Snap/Storytelling utility styles */
+.highlight-line {
+  position: relative;
+}
+
+.highlight-line::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #3B82F6;
+  transition: width 0.3s ease;
+}
+
+.highlight-line:hover::after {
+  width: 100%;
 }
